@@ -122,7 +122,57 @@ export async function registerRoutes(
 
   app.get(api.reports.get.path, async (req, res) => {
     const type = req.params.type;
-    if (type === 'reconciliation') {
+    if (type === 'asset-value') {
+      res.json([
+        { category: 'Laptops', value: 125000, count: 45, department: 'IT' },
+        { category: 'Desktops', value: 89000, count: 32, department: 'IT' },
+        { category: 'Monitors', value: 45000, count: 60, department: 'IT' },
+        { category: 'Servers', value: 340000, count: 8, department: 'IT' },
+        { category: 'Network Equipment', value: 78000, count: 15, department: 'IT' },
+      ]);
+    } else if (type === 'compliance') {
+      res.json([
+        { month: 'Jan', rate: 85, exceptions: 12 },
+        { month: 'Feb', rate: 92, exceptions: 8 },
+        { month: 'Mar', rate: 88, exceptions: 15 },
+        { month: 'Apr', rate: 94, exceptions: 6 },
+        { month: 'May', rate: 91, exceptions: 9 },
+        { month: 'Jun', rate: 96, exceptions: 4 },
+      ]);
+    } else if (type === 'financial-summary') {
+      res.json([
+        { month: 'Jan', totalValue: 677000, depreciation: 11200, netValue: 665800 },
+        { month: 'Feb', totalValue: 677000, depreciation: 11200, netValue: 665800 },
+        { month: 'Mar', totalValue: 689000, depreciation: 11480, netValue: 677520 },
+        { month: 'Apr', totalValue: 689000, depreciation: 11480, netValue: 677520 },
+        { month: 'May', totalValue: 702000, depreciation: 11700, netValue: 690300 },
+        { month: 'Jun', totalValue: 702000, depreciation: 11700, netValue: 690300 },
+      ]);
+    } else if (type === 'exceptions') {
+      res.json([
+        { serviceTag: 'ST-MN-2024-003', issue: 'Missing physical tag', severity: 'High', date: '2024-06-15', resolved: false },
+        { serviceTag: 'ST-LT-2024-007', issue: 'Location mismatch', severity: 'Medium', date: '2024-06-14', resolved: true },
+        { serviceTag: 'ST-SV-2024-002', issue: 'User not found', severity: 'Medium', date: '2024-06-13', resolved: false },
+        { serviceTag: 'ST-DT-2024-015', issue: 'Asset damaged', severity: 'High', date: '2024-06-12', resolved: true },
+        { serviceTag: 'ST-MN-2024-008', issue: 'Status discrepancy', severity: 'Low', date: '2024-06-11', resolved: true },
+      ]);
+    } else if (type === 'audit-trail') {
+      res.json([
+        { action: 'Asset Added', user: 'sarah.chen', timestamp: '2024-06-15T10:30:00Z', details: 'Laptop - ST-LT-2024-018' },
+        { action: 'Verification Completed', user: 'emily.johnson', timestamp: '2024-06-15T09:45:00Z', details: 'Campaign Q2-2024' },
+        { action: 'Asset Updated', user: 'michael.torres', timestamp: '2024-06-14T16:20:00Z', details: 'Server location changed' },
+        { action: 'Exception Logged', user: 'emily.johnson', timestamp: '2024-06-14T14:15:00Z', details: 'Missing tag - ST-MN-2024-003' },
+        { action: 'Report Generated', user: 'sarah.chen', timestamp: '2024-06-14T11:00:00Z', details: 'Monthly compliance report' },
+      ]);
+    } else if (type === 'inventory') {
+      res.json([
+        { serviceTag: 'ST-LT-2024-001', type: 'Laptop', model: 'Dell Latitude 7420', status: 'Active', user: 'john.doe', location: 'Building A, Floor 3', department: 'IT' },
+        { serviceTag: 'ST-DT-2024-002', type: 'Desktop', model: 'HP EliteDesk 800', status: 'Active', user: 'jane.smith', location: 'Building B, Floor 1', department: 'HR' },
+        { serviceTag: 'ST-MN-2024-003', type: 'Monitor', model: 'Dell U2422H', status: 'Exception', user: 'mike.wilson', location: 'Building A, Floor 2', department: 'Finance' },
+        { serviceTag: 'ST-SV-2024-004', type: 'Server', model: 'Dell PowerEdge R740', status: 'Active', user: 'admin', location: 'Data Center', department: 'IT' },
+        { serviceTag: 'ST-NW-2024-005', type: 'Switch', model: 'Cisco Catalyst 2960', status: 'Active', user: 'admin', location: 'Data Center', department: 'IT' },
+      ]);
+    } else if (type === 'reconciliation') {
       res.json([
         { serviceTag: 'ST-LT-2024-001', sapStatus: 'Active', verifiedStatus: 'Verified', match: true },
         { serviceTag: 'ST-LT-2024-002', sapStatus: 'Active', verifiedStatus: 'Pending', match: false },
@@ -131,10 +181,6 @@ export async function registerRoutes(
       res.json([
         { month: 'Jan', rate: 85 },
         { month: 'Feb', rate: 92 },
-      ]);
-    } else if (type === 'exceptions') {
-      res.json([
-        { serviceTag: 'ST-MN-2024-003', issue: 'Missing physical tag', severity: 'High' },
       ]);
     } else {
       res.status(404).json({ message: "Report not found" });

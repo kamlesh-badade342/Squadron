@@ -51,6 +51,18 @@ export function useVerifications() {
   });
 }
 
+export function useReports(type: string) {
+  return useQuery({
+    queryKey: [api.reports.get.path, type],
+    queryFn: async () => {
+      const url = buildUrl(api.reports.get.path, { type });
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Failed to fetch report");
+      return api.reports.get.responses[200].parse(await res.json());
+    },
+  });
+}
+
 export function useSubmitVerification() {
   const queryClient = useQueryClient();
   return useMutation({

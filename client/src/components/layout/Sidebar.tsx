@@ -7,7 +7,9 @@ import {
   BarChart3, 
   Settings, 
   LogOut,
-  Box
+  Box,
+  Package,
+  FileWarning
 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 
@@ -28,8 +30,8 @@ export function Sidebar({ className }: SidebarProps) {
 
   const managerLinks = [
     { href: "/manager", icon: LayoutDashboard, label: "Dashboard" },
-    { href: "/manager/assets", icon: Box, label: "Inventory" },
-    { href: "/manager/exceptions", icon: FileCheck, label: "Exceptions" },
+    { href: "/manager/inventory", icon: Package, label: "Inventory" },
+    { href: "/manager/exceptions", icon: FileWarning, label: "Exceptions" },
   ];
 
   const links = user?.role === "finance" ? financeLinks : managerLinks;

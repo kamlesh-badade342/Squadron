@@ -9,7 +9,11 @@ import NotFound from "@/pages/not-found";
 // Pages
 import Login from "@/pages/Login";
 import FinanceDashboard from "@/pages/finance/Dashboard";
+import CampaignsPage from "@/pages/finance/Campaigns";
+import ReportsPage from "@/pages/finance/Reports";
 import ManagerDashboard from "@/pages/manager/Dashboard";
+import ManagerInventoryPage from "@/pages/manager/Inventory";
+import ManagerExceptionsPage from "@/pages/manager/Exceptions";
 import EmployeeVerification from "@/pages/employee/Verification";
 import VerificationReview from "@/pages/finance/VerificationReview";
 
@@ -43,17 +47,29 @@ function Router() {
     <Switch>
       <Route path="/" component={Login} />
       
-      {/* Finance Routes */}
+      {/* Finance Routes - UNCHANGED */}
       <Route path="/finance">
         <ProtectedRoute component={FinanceDashboard} allowedRoles={['finance']} />
+      </Route>
+      <Route path="/finance/campaigns">
+        <ProtectedRoute component={CampaignsPage} allowedRoles={['finance']} />
+      </Route>
+      <Route path="/finance/reports">
+        <ProtectedRoute component={ReportsPage} allowedRoles={['finance']} />
       </Route>
       <Route path="/finance/reviews">
         <ProtectedRoute component={VerificationReview} allowedRoles={['finance']} />
       </Route>
 
-      {/* Manager Routes */}
+      {/* Manager Routes - NEW ASSET MANAGER PAGES */}
       <Route path="/manager">
         <ProtectedRoute component={ManagerDashboard} allowedRoles={['manager']} />
+      </Route>
+      <Route path="/manager/inventory">
+        <ProtectedRoute component={ManagerInventoryPage} allowedRoles={['manager']} />
+      </Route>
+      <Route path="/manager/exceptions">
+        <ProtectedRoute component={ManagerExceptionsPage} allowedRoles={['manager']} />
       </Route>
 
       {/* Employee Routes */}

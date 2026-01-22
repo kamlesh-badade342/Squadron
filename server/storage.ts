@@ -13,7 +13,9 @@ export interface IStorage {
   getAssets(filters?: { search?: string, status?: string }): Promise<Asset[]>;
   getAsset(id: number): Promise<Asset | undefined>;
   getAssetsByUserId(userId: number): Promise<Asset[]>;
-  createAsset(asset: Asset): Promise<Asset>; // Seed helper
+  createAsset(asset: InsertAsset): Promise<Asset>;
+  updateAsset(id: number, asset: Partial<InsertAsset>): Promise<Asset>;
+  deleteAsset(id: number): Promise<void>;
   
   // Campaigns
   getCampaigns(): Promise<Campaign[]>;
@@ -64,9 +66,18 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(assets).where(eq(assets.assignedToId, userId));
   }
 
-  async createAsset(asset: Asset): Promise<Asset> {
+  async createAsset(asset: InsertAsset): Promise<Asset> {
     const [newAsset] = await db.insert(assets).values(asset).returning();
     return newAsset;
+  }
+
+  async updateAsset(id: number, asset: Partial<InsertAsset>): Promise<Asset> {
+    const [updated] = await db.update(assets).set(asset).where(eq(assets.id, id)).returning();
+    return updated;
+  }
+
+  async deleteAsset(id: number): Promise<void> {
+    await db.delete(assets).where(eq(assets.id, id));
   }
 
   // Campaigns

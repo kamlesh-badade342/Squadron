@@ -86,11 +86,59 @@ export async function registerRoutes(
     const assets = await storage.getAssets();
     res.json(assets);
   });
-  
-  app.get(api.assets.get.path, async (req, res) => {
-    const asset = await storage.getAsset(Number(req.params.id));
-    if (!asset) return res.status(404).json({ message: "Asset not found" });
-    res.json(asset);
+
+  app.post(api.assets.create.path, async (req, res) => {
+    try {
+      const input = api.assets.create.input.parse(req.body);
+      const asset = await storage.createAsset(input);
+      res.status(201).json(asset);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  app.patch(api.assets.update.path, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const input = api.assets.update.input.parse(req.body);
+      const asset = await storage.updateAsset(id, input);
+      res.json(asset);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  app.delete(api.assets.delete.path, async (req, res) => {
+    const id = parseInt(req.params.id);
+    await storage.deleteAsset(id);
+    res.status(204).send();
+  });
+
+  app.get(api.reports.get.path, async (req, res) => {
+    const type = req.params.type;
+    if (type === 'reconciliation') {
+      res.json([
+        { serviceTag: 'ST-LT-2024-001', sapStatus: 'Active', verifiedStatus: 'Verified', match: true },
+        { serviceTag: 'ST-LT-2024-002', sapStatus: 'Active', verifiedStatus: 'Pending', match: false },
+      ]);
+    } else if (type === 'status') {
+      res.json([
+        { month: 'Jan', rate: 85 },
+        { month: 'Feb', rate: 92 },
+      ]);
+    } else if (type === 'exceptions') {
+      res.json([
+        { serviceTag: 'ST-MN-2024-003', issue: 'Missing physical tag', severity: 'High' },
+      ]);
+    } else {
+      res.status(404).json({ message: "Report not found" });
+    }
   });
 
   // === CAMPAIGN ROUTES ===

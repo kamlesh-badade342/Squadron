@@ -71,11 +71,40 @@ export const api = {
         200: z.array(z.custom<typeof assets.$inferSelect>()),
       },
     },
-    get: {
-      method: 'GET' as const,
+    create: {
+      method: 'POST' as const,
+      path: '/api/assets',
+      input: insertAssetSchema,
+      responses: {
+        201: z.custom<typeof assets.$inferSelect>(),
+        400: errorSchemas.validation,
+      },
+    },
+    update: {
+      method: 'PATCH' as const,
       path: '/api/assets/:id',
+      input: insertAssetSchema.partial(),
       responses: {
         200: z.custom<typeof assets.$inferSelect>(),
+        400: errorSchemas.validation,
+        404: errorSchemas.notFound,
+      },
+    },
+    delete: {
+      method: 'DELETE' as const,
+      path: '/api/assets/:id',
+      responses: {
+        204: z.void(),
+        404: errorSchemas.notFound,
+      },
+    },
+  },
+  reports: {
+    get: {
+      method: 'GET' as const,
+      path: '/api/reports/:type',
+      responses: {
+        200: z.array(z.any()),
         404: errorSchemas.notFound,
       },
     },
